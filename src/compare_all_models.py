@@ -23,11 +23,11 @@ def load_all_results():
     results = {}
     
     model_files = [
-        ('Linear Regression', 'results_model_1_linear_regression.json'),
-        ('Random Forest', 'results_model_2_random_forest.json'),
-        ('XGBoost (Default)', 'results_model_3_xgboost_default.json'),
-        ('XGBoost (Tuned)', 'results_model_4_xgboost_tuned.json'),
-        ('MLP (Optimized)', 'results_model_5_mlp_optimized.json')
+        ('Linear Regression', '../results/results_model_1_linear_regression.json'),
+        ('Random Forest', '../results/results_model_2_random_forest.json'),
+        ('XGBoost (Default)', '../results/results_model_3_xgboost_default.json'),
+        ('XGBoost (Tuned)', '../results/results_model_4_xgboost_tuned.json'),
+        ('MLP (Optimized)', '../results/results_model_5_mlp_optimized.json')
     ]
     
     for model_name, filename in model_files:
@@ -212,8 +212,9 @@ def main():
     print("="*120)
     
     # Save table to CSV
-    df.to_csv('model_comparison_results.csv', index=False)
-    print("\n   ✓ Comparison table saved to: model_comparison_results.csv")
+    csv_path = os.path.join('..', 'results', 'model_comparison_results.csv')
+    df.to_csv(csv_path, index=False)
+    print(f"\n   ✓ Comparison table saved to: {csv_path}")
     
     # Find best models
     print("\n[3/4] Identifying best models...")
@@ -244,9 +245,10 @@ def main():
         'all_model_details': results
     }
     
-    with open('comprehensive_comparison.json', 'w') as f:
+    json_path = os.path.join('..', 'results', 'comprehensive_comparison.json')
+    with open(json_path, 'w') as f:
         json.dump(summary, f, indent=4)
-    print("   ✓ Comprehensive summary saved to: comprehensive_comparison.json")
+    print(f"   ✓ Comprehensive summary saved to: {json_path}")
     
     print("\n" + "="*70)
     print("COMPARISON COMPLETE")
